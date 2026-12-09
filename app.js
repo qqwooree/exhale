@@ -250,6 +250,26 @@
     });
   }
 
+  // свежая версия сайта: version.json браузер не кэширует. Если сайт обновили, а браузер показывает
+  // страницу из памяти, она один раз перезагружается сама. Номер версии ставит «опубликовать сайт.ps1»
+  var ver = document.querySelector('meta[name="exhale-version"]');
+  var checkVersion = function () {
+    if (!ver || !window.fetch) return;
+    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.v || j.v === ver.content) return;
+        try {
+          if (sessionStorage.getItem('exhale-reloaded') === j.v) return;
+          sessionStorage.setItem('exhale-reloaded', j.v);
+        } catch (e) { return; }
+        location.reload();
+      })
+      .catch(function () {});
+  };
+  checkVersion();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkVersion(); });
+
   window.exhaleRender = render;
   window.exhaleMark = function (id) { done[id] = true; save(done); render(); };
   render();
