@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Памятки — exhale</title>
+<meta name="description" content="Бесплатные программы для музыки, где законно брать звуки, словарь терминов и чек-лист перед отправкой трека.">
+<meta name="theme-color" content="#f6f6f4">
+<meta property="og:image" content="https://qqwooree.github.io/exhale/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9d9de' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f3f3f4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.jump { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2.4rem; }
+.jump a {
+  text-decoration: none; border: 1px solid var(--line-strong); border-radius: 999px;
+  padding: 0.6rem 1.1rem; min-height: 44px; display: inline-flex; align-items: center; font-size: 0.95rem;
+  transition: background 0.25s, color 0.25s, transform 0.25s var(--ease);
+}
+.jump a:hover { background: var(--text); color: var(--bg); transform: translateY(-2px); }
+.guide { border-top: 1px solid var(--line); }
+.guide:nth-of-type(even) { background: var(--surface); }
+.guide-head { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.guide-head p { justify-self: end; }
+
+/* программы */
+.apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+.app { display: grid; gap: 0.8rem; align-content: start; background: var(--bg); }
+.app.main { grid-row: span 2; border-color: var(--line-strong); }
+.app h3 { font-size: 1.35rem; }
+.app .price { font-size: var(--step-small); color: var(--muted); }
+.app .price b { color: var(--text); font-weight: 600; }
+.app p { font-size: 0.95rem; }
+.app ul { list-style: none; display: grid; gap: 0.5rem; font-size: 0.95rem; color: var(--muted); }
+.app ul li::before { content: "—"; margin-right: 0.6rem; }
+.os { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: auto; }
+.os span { font-size: 0.75rem; letter-spacing: 0.06em; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.15rem 0.6rem; color: var(--muted); }
+
+/* звуки */
+.sounds { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); margin-top: 3rem; align-items: start; }
+.rule .big { font-size: clamp(2.4rem, 1.6rem + 2.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+.rule p { color: var(--text); margin-top: 1.2rem; font-size: 1.05rem; }
+.rule p + p { color: var(--muted); font-size: 0.98rem; }
+.sources { list-style: none; border-top: 1px solid var(--line); }
+.sources li { padding: 1.3rem 0; border-bottom: 1px solid var(--line); display: grid; gap: 0.3rem; }
+.sources b { font-size: 1.1rem; letter-spacing: -0.01em; }
+.sources span { color: var(--muted); font-size: 0.95rem; }
+
+/* словарь */
+.search { position: relative; max-width: 420px; margin-top: 2.4rem; }
+.search label { display: block; font-size: var(--step-small); color: var(--muted); margin-bottom: 0.5rem; }
+.search input {
+  width: 100%; min-height: 52px; padding: 0.9rem 1.2rem; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--text); font: inherit;
+  transition: border-color 0.2s;
+}
+.search input:focus { outline: none; border-color: var(--text); }
+.words { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 4rem); margin-top: 2.4rem; }
+.words div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.words dt { font-weight: 800; letter-spacing: -0.01em; }
+.words dd { color: var(--muted); font-size: 0.95rem; }
+.words div[hidden] { display: none; }
+.nothing { margin-top: 2rem; }
+
+/* чек-лист */
+.checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3rem; counter-reset: k; }
+.checks li { counter-increment: k; display: grid; grid-template-columns: 3rem 1fr; gap: 0.6rem; }
+.checks li::before { content: "0" counter(k); color: var(--muted); font-size: var(--step-small); padding-top: 0.2rem; }
+.checks b { display: block; letter-spacing: -0.01em; }
+.checks span { color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 900px) {
+  .guide-head, .sounds { grid-template-columns: 1fr; }
+  .guide-head p { justify-self: start; }
+  .apps { grid-template-columns: 1fr 1fr; }
+  .app.main { grid-row: auto; grid-column: 1 / -1; }
+  .words, .checks { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .apps { grid-template-columns: 1fr; }
+  .words div { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="exhale, на главную"><b>ex</b>hale</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="route.html">Маршрут</a>
+      <a href="guides.html">Памятки</a>
+      <a href="about.html">О проекте</a>
+    </nav>
+    <a class="btn" href="lesson.html?id=0.1" data-continue="Начать с нуля"><span data-continue-label>Начать с нуля</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="index.html">Главная</a>
+  <a href="route.html">Маршрут</a>
+  <a href="guides.html">Памятки</a>
+  <a href="about.html">О проекте</a>
+  <a class="btn" href="lesson.html?id=0.1" data-continue="Начать с нуля"><span data-continue-label>Начать с нуля</span></a>
+</div>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap" data-enter>
+      <nav class="crumbs" aria-label="Вы здесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Памятки</span></nav>
+      <h1 style="margin-top:1.4rem">Памятки <span class="silver">под рукой</span></h1>
+      <p>Короткие шпаргалки к урокам: чем делать музыку бесплатно, откуда брать звуки, что значат слова из роликов и что проверить перед тем, как кому-то отправить трек.</p>
+      <nav class="jump" aria-label="Разделы памяток">
+        <a href="#apps">Программы</a>
+        <a href="#sounds">Звуки</a>
+        <a href="#words">Словарь</a>
+        <a href="#checklist">Чек-лист</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="guide" id="apps">
+    <div class="wrap">
+      <div class="guide-head">
+        <div><div class="eyebrow">к уроку 0.2</div><h2>Программы для музыки</h2></div>
+        <p>Уроки идут в FL Studio, но основы одинаковые везде. Если пробная версия не подходит, начни в бесплатной программе.</p>
+      </div>
+      <div class="apps rise">
+        <div class="app panel main edge">
+          <span class="price"><b>Пробная версия бесплатно</b> · на ней идут уроки</span>
+          <h3>FL Studio</h3>
+          <p>Все инструменты и эффекты работают. Главное ограничение: сохранённый проект нельзя открыть снова, пока не купишь лицензию. Поэтому доводи идею до экспорта за один подход или делай экспорт в mp3 и wav в конце каждой сессии.</p>
+          <ul>
+            <li>паттерны и Piano Roll удобны для битов</li>
+            <li>на неё больше всего роликов на русском</li>
+            <li>лицензия покупается один раз, обновления бесплатные</li>
+          </ul>
+          <div class="os"><span>Windows</span><span>macOS</span></div>
+        </div>
+        <div class="app panel">
+          <span class="price"><b>Бесплатно</b></span>
+          <h3>LMMS</h3>
+          <p>Открытая программа, по устройству похожа на FL Studio: паттерны, Piano Roll, микшер.</p>
+          <div class="os"><span>Windows</span><span>macOS</span><span>Linux</span></div>
+        </div>
+        <div class="app panel">
+          <span class="price"><b>Бесплатно</b></span>
+          <h3>Waveform Free</h3>
+          <p>Полноценная программа без ограничения по числу дорожек. Подходит и для битов, и для записи голоса.</p>
+          <div class="os"><span>Windows</span><span>macOS</span><span>Linux</span></div>
+        </div>
+        <div class="app panel">
+          <span class="price"><b>Бесплатно</b> на технике Apple</span>
+          <h3>GarageBand</h3>
+          <p>Уже стоит на Mac, iPhone и iPad. Хороша для первых набросков и записи голоса.</p>
+          <div class="os"><span>macOS</span><span>iOS</span></div>
+        </div>
+        <div class="app panel">
+          <span class="price"><b>60 дней бесплатно</b>, потом недорогая лицензия</span>
+          <h3>Reaper</h3>
+          <p>Лёгкая и быстрая, любят звукорежиссёры. Удобна для пути «Звукарь».</p>
+          <div class="os"><span>Windows</span><span>macOS</span><span>Linux</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide" id="sounds">
+    <div class="wrap">
+      <div class="guide-head">
+        <div><div class="eyebrow">к уроку Б4</div><h2>Где брать звуки законно</h2></div>
+        <p>Трек с чужим куском без разрешения могут удалить с площадки, а автора — заблокировать. Вот откуда брать звуки спокойно.</p>
+      </div>
+      <div class="sounds rise">
+        <div class="rule">
+          <div class="big">Чужая песня — <span class="silver">не сэмпл</span></div>
+          <p>Нельзя вырезать кусок из чужого трека и вставить в свой, даже совсем короткий, если автор не разрешил.</p>
+          <p>У каждого звука из библиотек есть лицензия. Прочитай её до того, как звук попадёт в трек, а не после.</p>
+        </div>
+        <ul class="sources">
+          <li><b>Звуки внутри FL Studio</b><span>Сэмплы и пресеты, которые идут с программой, можно использовать в своих треках.</span></li>
+          <li><b>Freesound</b><span>Большая бесплатная библиотека. У каждого звука своя лицензия: CC0 — можно всё, CC BY — нужно указать автора.</span></li>
+          <li><b>Looperman</b><span>Бесплатные лупы от музыкантов. Условия пишет автор лупа в описании: читай перед тем, как скачать.</span></li>
+          <li><b>Запиши сам</b><span>Стук по столу, щелчок, свой голос на телефон. Такие звуки полностью твои.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide" id="words">
+    <div class="wrap">
+      <div class="guide-head">
+        <div><div class="eyebrow">ко всем урокам</div><h2>Словарь</h2></div>
+        <p>Слова, которые звучат в уроках. Если в ролике что-то непонятно, ищи здесь.</p>
+      </div>
+      <div class="search">
+        <label for="q">Найти слово</label>
+        <input id="q" type="search" placeholder="например, компрессор" autocomplete="off">
+      </div>
+      <dl class="words" id="word-list">
+        <div><dt>808</dt><dd>Глубокий басовый звук, родом из драм-машины Roland TR-808. В хип-хопе и трэпе играет роль баса.</dd></div>
+        <div><dt>BPM</dt><dd>Темп: сколько долей звучит за минуту. 140 BPM — 140 ударов в минуту.</dd></div>
+        <div><dt>DAW</dt><dd>Программа, в которой делают музыку: записывают, раскладывают звук по дорожкам и сохраняют трек.</dd></div>
+        <div><dt>Piano Roll</dt><dd>Окно FL Studio, где ноты рисуют мышкой: выше — нота выше, длиннее — звучит дольше.</dd></div>
+        <div><dt>VST</dt><dd>Самый распространённый формат плагинов. Почти все сторонние инструменты и эффекты выходят в нём.</dd></div>
+        <div><dt>Аранжировка</dt><dd>Как трек устроен во времени: где вступление, куплет, припев и что в них играет.</dd></div>
+        <div><dt>Бит</dt><dd>Музыка без голоса: ударные, бас, мелодия.</dd></div>
+        <div><dt>Бочка</dt><dd>Низкий ударный звук, «бум» в ритме. Держит основу.</dd></div>
+        <div><dt>Дилей</dt><dd>Эффект эха: звук повторяется несколько раз, тише и тише.</dd></div>
+        <div><dt>Доля</dt><dd>Один шаг счёта внутри такта: «раз, два, три, четыре».</dd></div>
+        <div><dt>Клэп</dt><dd>Хлопок в ритме. Часто стоит вместе с малым барабаном или вместо него.</dd></div>
+        <div><dt>Компрессор</dt><dd>Выравнивает громкость: громкие места делает тише, и звук становится ровнее и плотнее.</dd></div>
+        <div><dt>Луп</dt><dd>Кусок музыки, который можно повторять по кругу без шва.</dd></div>
+        <div><dt>Мастеринг</dt><dd>Финальная обработка готового трека, чтобы он звучал громко и ровно на любых колонках.</dd></div>
+        <div><dt>Микшер</dt><dd>Окно, где у каждой дорожки свой канал: громкость, панорама и эффекты.</dd></div>
+        <div><dt>Панорама</dt><dd>Положение звука между левой и правой колонкой.</dd></div>
+        <div><dt>Паттерн</dt><dd>Короткий кусок ритма или мелодии в FL Studio. Из паттернов в Playlist собирают целый трек.</dd></div>
+        <div><dt>Перегруз</dt><dd>Звук громче, чем допускает программа: начинает хрипеть, а индикатор в микшере краснеет.</dd></div>
+        <div><dt>Плагин</dt><dd>Дополнительный инструмент или эффект внутри DAW.</dd></div>
+        <div><dt>Ревер</dt><dd>Эффект пространства: звук будто играет в комнате, зале или пещере.</dd></div>
+        <div><dt>Сведение</dt><dd>Настройка громкости, места и тембра каждой дорожки, чтобы вместе всё звучало чисто.</dd></div>
+        <div><dt>Сэмпл</dt><dd>Короткий готовый звук или кусок записи, из которого собирают ритм и мелодию.</dd></div>
+        <div><dt>Такт</dt><dd>Отрезок музыки из нескольких долей, чаще всего из четырёх.</dd></div>
+        <div><dt>Тональность</dt><dd>Набор нот, вокруг которого строится мелодия. Если ноты из одной тональности, они не спорят друг с другом.</dd></div>
+        <div><dt>Хэт</dt><dd>Хай-хэт: короткий металлический «тс», держит пульс между ударами.</dd></div>
+        <div><dt>Экспорт</dt><dd>Сохранение проекта в аудиофайл: wav — без потерь, mp3 — легче, для отправки.</dd></div>
+        <div><dt>Эквалайзер</dt><dd>Меняет громкость отдельных частот: убрать гул снизу, добавить яркости сверху.</dd></div>
+      </dl>
+      <p class="nothing" id="nothing" hidden>Такого слова пока нет. Напиши его в <a class="link-inline" href="https://forms.yandex.ru/u/6b13140c2c4f8986284bb181" target="_blank" rel="noopener">опросе</a>, и мы добавим.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="checklist">
+    <div class="wrap">
+      <div class="guide-head">
+        <div><div class="eyebrow">к урокам Б6 и З6</div><h2>Чек-лист перед отправкой трека</h2></div>
+        <p>Пять минут проверки, и трек звучит так, как ты задумал, на любом телефоне.</p>
+      </div>
+      <ol class="checks rise">
+        <li><span><b>Нигде нет красного</b><span>Индикатор громкости в микшере не заходит в красную зону ни в одном месте трека.</span></span></li>
+        <li><span><b>Начало и конец чистые</b><span>Нет щелчка в первой секунде и обрезанного хвоста ревера в конце.</span></span></li>
+        <li><span><b>Проверь в наушниках и на телефоне</b><span>Бас слышно на маленьком динамике, голос не тонет.</span></span></li>
+        <li><span><b>Сделай паузу и послушай ещё раз</b><span>Через 10–15 минут тишины ошибки слышно гораздо лучше.</span></span></li>
+        <li><span><b>Два файла</b><span>wav — для себя и для сведения, mp3 — чтобы отправить другу.</span></span></li>
+        <li><span><b>Понятное имя</b><span>Название трека, темп и дата: «ночь_140bpm_2026-12-09.mp3», а не «новый проект 37».</span></span></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="index.html"><b>ex</b>hale</a><p>Бесплатный маршрут от установки программы до первого бита и сведённого куплета.</p></div>
+      <div><h3>Учиться</h3><ul><li><a href="route.html">Маршрут</a></li><li><a href="lesson.html?id=0.1">Первый урок</a></li><li><a href="guides.html">Памятки</a></li></ul></div>
+      <div><h3>Проект</h3><ul><li><a href="about.html">О проекте</a></li><li><a href="https://forms.yandex.ru/u/6b13140c2c4f8986284bb181" target="_blank" rel="noopener">Опрос для новичков</a></li></ul></div>
+    </div>
+    <div class="foot-line"><span>exhale · 2026</span><span>Сделано в Санкт-Петербурге</span></div>
+  </div>
+</footer>
+
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+<script>
+/* поиск по словарю */
+(function () {
+  var q = document.getElementById('q');
+  var items = document.querySelectorAll('#word-list > div');
+  var nothing = document.getElementById('nothing');
+  q.addEventListener('input', function () {
+    var s = q.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (d) {
+      var hit = !s || d.textContent.toLowerCase().indexOf(s) !== -1;
+      d.hidden = !hit;
+      if (hit) shown++;
+    });
+    nothing.hidden = shown > 0;
+  });
+})();
+</script>
+</body>
+</html>

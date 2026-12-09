@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О проекте — exhale</title>
+<meta name="description" content="Кто делает exhale, зачем, что значит название и как помочь проекту.">
+<meta name="theme-color" content="#f6f6f4">
+<meta property="og:image" content="https://qqwooree.github.io/exhale/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9d9de' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f3f3f4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.page-head { border-bottom: none; }
+.split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.split p + p { margin-top: 1rem; }
+.sec { border-top: 1px solid var(--line); }
+.sec.alt { background: var(--surface); }
+
+/* название */
+.word { font-size: clamp(5rem, 2rem + 13vw, 15rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; }
+.word span { font-weight: 300; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 2.4rem; }
+.pair div { background: var(--bg); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.pair b { display: block; font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; }
+.pair p { font-size: 0.95rem; margin-top: 0.6rem; }
+
+/* люди */
+.me { margin-top: 3rem; padding: clamp(1.6rem, 4vw, 3rem); }
+.people { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+.person { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; align-items: center; }
+.person p { max-width: 60ch; }
+.person-links { display: flex; gap: 0.8rem 1.6rem; flex-wrap: wrap; }
+.deeds { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.deeds li { display: grid; gap: 0.5rem; align-content: start; }
+.deeds b { font-size: 1.05rem; letter-spacing: -0.01em; }
+.deeds span { color: var(--muted); font-size: 0.92rem; }
+.deeds em { font-style: normal; font-weight: 600; font-size: 0.95rem; }
+.deeds [hidden] { display: none; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong);
+  background: radial-gradient(circle at 35% 30%, #ffffff, transparent 60%), #e4e4e1; overflow: hidden; }
+.avatar img { width: 82%; height: auto; margin-top: 12%; image-rendering: pixelated; }
+.person h3 { font-size: 1.4rem; }
+.person p { margin-top: 0.5rem; font-size: 0.95rem; }
+.guests-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+.guests-list a { text-decoration: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.85rem; min-height: 36px; display: inline-flex; align-items: center; transition: background 0.25s, color 0.25s; }
+.guests-list a:hover { background: var(--text); color: var(--bg); }
+
+/* сроки */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 3rem; border-top: 1px solid var(--line-strong); }
+.steps li { position: relative; padding: 1.6rem 1rem 0 0; }
+.steps li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--text); }
+.steps li.now::before { background: var(--text); box-shadow: 0 0 0 6px rgba(17,17,19,0.08); }
+.steps small { display: block; color: var(--muted); font-size: var(--step-small); text-transform: uppercase; letter-spacing: 0.12em; }
+.steps b { display: block; margin-top: 0.4rem; letter-spacing: -0.01em; }
+.steps span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
+
+/* обратная связь */
+.cta { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); }
+.cta h2 { font-size: clamp(2rem, 1.2rem + 2.8vw, 3.6rem); }
+.cta p { margin-top: 1.2rem; }
+.cta-side { display: grid; gap: 1rem; justify-items: start; }
+.cta-side small { color: var(--muted); font-size: var(--step-small); }
+
+@media (max-width: 900px) {
+  .split, .people, .cta { grid-template-columns: 1fr; }
+  .deeds { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; border-top: none; border-left: 1px solid var(--line-strong); }
+  .steps li { padding: 0 0 1.6rem 1.6rem; }
+  .steps li::before { top: 0.3rem; left: -5px; }
+}
+@media (max-width: 560px) {
+  .pair { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+  .person-links { justify-self: start; }
+  .deeds { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="exhale, на главную"><b>ex</b>hale</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="route.html">Маршрут</a>
+      <a href="guides.html">Памятки</a>
+      <a href="about.html">О проекте</a>
+    </nav>
+    <a class="btn" href="lesson.html?id=0.1" data-continue="Начать с нуля"><span data-continue-label>Начать с нуля</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="index.html">Главная</a>
+  <a href="route.html">Маршрут</a>
+  <a href="guides.html">Памятки</a>
+  <a href="about.html">О проекте</a>
+  <a class="btn" href="lesson.html?id=0.1" data-continue="Начать с нуля"><span data-continue-label>Начать с нуля</span></a>
+</div>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap" data-enter>
+      <nav class="crumbs" aria-label="Вы здесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>О проекте</span></nav>
+      <div class="word" style="margin-top:2rem"><span class="silver">ex</span><span>hale</span></div>
+      <p>Бесплатная платформа, где новичок без опыта проходит путь от установки программы до первого готового трека.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">название</div>
+        <h2>Почему «выдох»</h2>
+      </div>
+      <div>
+        <p>Учиться — это набирать воздух: смотреть, слушать, запоминать. Но музыка появляется только тогда, когда выпускаешь своё. Поэтому в каждом уроке есть обе половины.</p>
+        <div class="pair rise">
+          <div><b>вдох</b><p>Видео на 10–15 минут и короткий конспект.</p></div>
+          <div><b>выдох</b><p>Задание, после которого у тебя становится на один кусок трека больше.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="eyebrow">зачем</div>
+          <h2>Уроков много, пути нет</h2>
+        </div>
+        <div>
+          <p>Обучающих роликов по созданию музыки тысячи, но они разбросаны по каналам и рассчитаны на тех, кто уже что-то умеет. Хорошие курсы платные. По словам руководителя Image-Line, половина пользователей пробной FL Studio младше 20 лет, и многие из них просто бросают музыку.</p>
+          <p>exhale собирает основы в один короткий маршрут на русском: по порядку, бесплатно и без регистрации.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="author">
+    <div class="wrap">
+      <div class="eyebrow">кто делает</div>
+      <h2>Автор и гости</h2>
+      <div class="panel edge me rise">
+        <div class="person">
+          <div class="avatar"><img src="img/qq-smile.png" width="607" height="640" alt="Пиксельный персонаж qqwooree" loading="lazy"></div>
+          <div>
+            <h3>qqwooree</h3>
+            <p>Битмейкер и звукорежиссёр из Санкт-Петербурга. Сводит треки артистам, они выходят на музыкальных площадках. Придумал маршрут exhale, ведёт все уроки, делает сайт, монтирует видео и собирает отзывы.</p>
+          </div>
+          <div class="person-links">
+            <a class="link" href="https://www.tiktok.com/@tgkqqwooree" data-author="tiktok" target="_blank" rel="noopener">TikTok ↗</a>
+            <a class="link" href="https://t.me/qqwooree" data-author="telegram" target="_blank" rel="noopener">Telegram ↗</a>
+          </div>
+        </div>
+        <ul class="deeds">
+          <li>
+            <b>TikTok <span data-author="tiktokHandle">@tgkqqwooree</span></b>
+            <span>Серия «плагин простым языком за минуту»: больше 60 роликов о плагинах FL Studio. Каждый ролик — одна ручка за другой, без воды.</span>
+            <em data-author-item><span data-author="followers"></span> подписчиков · <span data-author="likes"></span> лайков</em>
+          </li>
+          <li>
+            <b>Telegram-канал <a class="link-inline" data-author="telegram" href="https://t.me/qqwooree" target="_blank" rel="noopener">@qqwooree</a></b>
+            <span>К роликам выходят статьи: что делает каждая ручка плагина и где её крутить. Подписчики приходят туда из TikTok.</span>
+            <em data-author-item><span data-author="tgFollowers"></span> подписчиков</em>
+          </li>
+          <li>
+            <b>Сведение треков</b>
+            <span>Сводит треки артистам, в том числе severniy47. Эти треки вышли на музыкальных площадках. С severniy47 провёл конкурс на фит для подписчиков.</span>
+          </li>
+          <li>
+            <b>Свои инструменты</b>
+            <span>Плагины Glitcher (глитч для вокала и битов) и Nebular (автотюн), приложение Stillicide для оформления FL Studio.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="people rise">
+        <div class="panel">
+          <h3>Гости-музыканты</h3>
+          <p style="margin-top:0.5rem;font-size:0.95rem">Знакомые битмейкеры и звукорежиссёры показывают свои приёмы. Их имена появятся вместе с уроками.</p>
+          <div class="guests-list" aria-label="Уроки с гостями">
+            <a href="lesson.html?id=b2">Б2</a><a href="lesson.html?id=b4">Б4</a><a href="lesson.html?id=z1">З1</a><a href="lesson.html?id=z2">З2</a><a href="lesson.html?id=z3">З3</a><a href="lesson.html?id=z4">З4</a><a href="lesson.html?id=z5">З5</a><a href="lesson.html?id=z6">З6</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="eyebrow">план</div>
+      <h2>Как идёт работа</h2>
+      <ol class="steps rise">
+        <li class="now"><small>декабрь 2026</small><b>Опрос и маршрут</b><span>Узнаём, где застревают новички, и собираем порядок уроков</span></li>
+        <li><small>январь 2027</small><b>Сайт и уроки</b><span>Записываем пилотные уроки и выкладываем их сюда</span></li>
+        <li><small>февраль</small><b>Проверка на новичках</b><span>Тестировщики проходят маршрут, мы правим то, что непонятно</span></li>
+        <li><small>март</small><b>Разбор отзывов</b><span>Смотрим, что получилось и что показали цифры</span></li>
+        <li><small>апрель–май</small><b>Все уроки на сайте</b><span>Пилотный маршрут открыт целиком, дальше новые уроки</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="feedback">
+    <div class="wrap">
+      <div class="panel edge cta">
+        <div>
+          <div class="eyebrow">обратная связь</div>
+          <h2>Помоги сделать уроки <span class="silver">понятнее</span></h2>
+          <p>Расскажи, как ты начинаешь делать музыку и где застреваешь. По ответам выбираем, что объяснять подробнее и какие уроки снимать первыми.</p>
+        </div>
+        <div class="cta-side">
+          <a class="btn" href="https://forms.yandex.ru/u/6b13140c2c4f8986284bb181" target="_blank" rel="noopener">Пройти опрос <span class="arrow" aria-hidden="true">→</span></a>
+          <small>13 вопросов, Яндекс Формы, откроется в новой вкладке</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="index.html"><b>ex</b>hale</a><p>Бесплатный маршрут от установки программы до первого бита и сведённого куплета.</p></div>
+      <div><h3>Учиться</h3><ul><li><a href="route.html">Маршрут</a></li><li><a href="lesson.html?id=0.1">Первый урок</a></li><li><a href="guides.html">Памятки</a></li></ul></div>
+      <div><h3>Проект</h3><ul><li><a href="about.html">О проекте</a></li><li><a href="https://forms.yandex.ru/u/6b13140c2c4f8986284bb181" target="_blank" rel="noopener">Опрос для новичков</a></li></ul></div>
+    </div>
+    <div class="foot-line"><span>exhale · 2026</span><span>Сделано в Санкт-Петербурге</span></div>
+  </div>
+</footer>
+
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

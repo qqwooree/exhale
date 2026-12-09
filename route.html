@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маршрут — exhale</title>
+<meta name="description" content="16 уроков по порядку: Старт, затем путь битмейкера или звукаря. Что умеешь после каждого урока.">
+<meta name="theme-color" content="#f6f6f4">
+<meta property="og:image" content="https://qqwooree.github.io/exhale/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9d9de' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f3f3f4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.head-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.head-side { display: grid; gap: 1.6rem; }
+
+/* схема маршрута */
+.map { display: grid; grid-template-columns: 1fr minmax(2.5rem, 6rem) 1.15fr minmax(2.5rem, 6rem) 1fr; align-items: center; margin-top: 3.5rem; }
+.node { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.4rem; text-decoration: none; transition: transform 0.3s var(--ease), border-color 0.3s; }
+a.node:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.node.first { border-color: var(--line-strong); }
+.node .eyebrow { font-size: 0.75rem; }
+.node b { display: block; font-size: 1.3rem; letter-spacing: -0.02em; margin-top: 0.3rem; }
+.node small { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+.fork { display: grid; gap: 0.8rem; }
+.wire { height: 1px; background: linear-gradient(90deg, var(--line-strong), rgba(17,17,19,0.4), var(--line-strong)); position: relative; overflow: hidden; }
+.wire::after { content: ""; position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, var(--ink), transparent); animation: pulse 3s var(--ease) infinite; }
+@keyframes pulse { to { left: 100%; } }
+.node.later { opacity: 0.6; }
+
+/* путь */
+.path-sec { border-top: 1px solid var(--line); }
+.path-sec:nth-of-type(odd) { background: var(--surface); }
+.path-sec:nth-of-type(odd) .panel { background: var(--bg); }
+.path-grid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.path-side { position: sticky; top: calc(var(--header) + 2rem); }
+.path-side p { margin-top: 1.2rem; }
+.path-side .progress { margin-top: 2rem; max-width: 320px; }
+.path-side .result { margin-top: 2rem; font-size: 0.95rem; color: var(--muted); }
+.path-side .result b { color: var(--text); font-weight: 600; }
+.rows { list-style: none; border-top: 1px solid var(--line); }
+.row {
+  display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center;
+  padding: 1.25rem 0.6rem; border-bottom: 1px solid var(--line);
+  text-decoration: none; transition: background 0.25s, padding 0.3s var(--ease);
+}
+.row:hover { background: var(--surface); padding-left: 1rem; }
+.row .num { color: var(--muted); font-size: var(--step-small); }
+.row-text { display: grid; gap: 0.25rem; }
+.row .title { font-weight: 600; }
+.row .can { color: var(--muted); font-size: 0.92rem; }
+.row-meta { display: flex; align-items: center; gap: 0.9rem; }
+
+/* дальше */
+.later-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3rem; }
+.later-grid .panel b { display: block; font-size: 1.15rem; letter-spacing: -0.01em; }
+.later-grid .panel p { font-size: 0.92rem; margin-top: 0.6rem; }
+
+@media (max-width: 900px) {
+  .head-grid, .path-grid { grid-template-columns: 1fr; }
+  .path-side { position: static; }
+  .map { grid-template-columns: 1fr; gap: 1rem; }
+  .map { gap: 0; }
+  .map .wire { width: 1px; height: 1.6rem; margin-left: 1.4rem; background: var(--line-strong); }
+  .map .wire::after { display: none; }
+  .later-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .later-grid { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+  .row-meta { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="exhale, на главную"><b>ex</b>hale</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="route.html">Маршрут</a>
+      <a href="guides.html">Памятки</a>
+      <a href="about.html">О проекте</a>
+    </nav>
+    <a class="btn" href="lesson.html?id=0.1" data-continue="Начать с нуля"><span data-continue-label>Начать с нуля</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="index.html">Главная</a>
+  <a href="route.html">Маршрут</a>
+  <a href="guides.html">Памятки</a>
+  <a href="about.html">О проекте</a>
+  <a class="btn" href="lesson.html?id=0.1" data-continue="Начать с нуля"><span data-continue-label>Начать с нуля</span></a>
+</div>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="head-grid">
+        <div data-enter>
+          <nav class="crumbs" aria-label="Вы здесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>Маршрут</span></nav>
+          <h1 style="margin-top:1.4rem">16 уроков <span class="silver">от нуля до трека</span></h1>
+          <p>Сначала общий «Старт», потом выбираешь путь. Под каждым уроком написано, что ты будешь уметь после него.</p>
+        </div>
+        <div class="head-side" data-enter>
+          <div class="progress" data-progress="all" aria-live="polite">
+            <div class="progress-top"><span>весь маршрут</span><b data-count>0 из 16</b></div>
+            <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+          </div>
+          <a class="btn" href="lesson.html?id=0.1" data-continue="Начать с урока 0.1"><span data-continue-label>Начать с урока 0.1</span> <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="map" aria-label="Схема маршрута">
+        <a class="node first" href="#start"><span class="eyebrow">4 урока</span><b>Старт</b><small>общий для всех</small></a>
+        <div class="wire" aria-hidden="true"></div>
+        <div class="fork">
+          <a class="node" href="#beat"><span class="eyebrow">6 уроков</span><b>Битмейкер</b><small>итог: первый бит</small></a>
+          <a class="node" href="#sound"><span class="eyebrow">6 уроков</span><b>Звукарь</b><small>итог: сведённый куплет</small></a>
+        </div>
+        <div class="wire" aria-hidden="true"></div>
+        <a class="node later" href="#later"><span class="eyebrow">в планах</span><b>Дальше</b><small>мастеринг, саунд-дизайн, теория</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="path-sec" id="start">
+    <div class="wrap path-grid">
+      <div class="path-side rise">
+        <div class="eyebrow">ступень 1</div>
+        <h2>Старт</h2>
+        <p>Общий для всех. Что такое DAW, как поставить программу, где в ней главные окна и что значат темп, такт и тональность.</p>
+        <div class="progress" data-progress="start">
+          <div class="progress-top"><span>пройдено</span><b data-count>0 из 4</b></div>
+          <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+        </div>
+        <div class="result">Итог: <b>понимаешь, как устроена программа</b></div>
+      </div>
+      <ul class="rows rise" style="--d:.1s" data-path-list="start" data-detailed></ul>
+    </div>
+  </section>
+
+  <section class="path-sec" id="beat">
+    <div class="wrap path-grid">
+      <div class="path-side rise">
+        <div class="eyebrow">путь 2а</div>
+        <h2>Битмейкер</h2>
+        <p>От первого ритма до целого бита: ударные, аккорды, бас, сэмплы и аранжировка. В двух уроках участвуют гости-музыканты.</p>
+        <div class="progress" data-progress="beat">
+          <div class="progress-top"><span>пройдено</span><b data-count>0 из 6</b></div>
+          <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+        </div>
+        <div class="result">Итог: <b>готовый первый бит в mp3</b></div>
+      </div>
+      <ul class="rows rise" style="--d:.1s" data-path-list="beat" data-detailed></ul>
+    </div>
+  </section>
+
+  <section class="path-sec" id="sound">
+    <div class="wrap path-grid">
+      <div class="path-side rise">
+        <div class="eyebrow">путь 2б</div>
+        <h2>Звукарь</h2>
+        <p>Запись голоса дома и сведение: микшер, эквалайзер, компрессор, ревер. Уроки ведёт автор, гости показывают свои приёмы.</p>
+        <div class="progress" data-progress="sound">
+          <div class="progress-top"><span>пройдено</span><b data-count>0 из 6</b></div>
+          <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+        </div>
+        <div class="result">Итог: <b>сведённый куплет в mp3</b></div>
+      </div>
+      <ul class="rows rise" style="--d:.1s" data-path-list="sound" data-detailed></ul>
+    </div>
+  </section>
+
+  <section class="path-sec" id="later">
+    <div class="wrap">
+      <div class="eyebrow">в планах</div>
+      <h2>Что будет дальше</h2>
+      <p style="margin-top:1.2rem">Эти темы появятся после первого запуска. Порядок выберем по опросу и отзывам тех, кто прошёл маршрут.</p>
+      <div class="later-grid rise">
+        <div class="panel"><b>Мастеринг</b><p>Как сделать трек громким и ровным на любых колонках.</p></div>
+        <div class="panel"><b>Саунд-дизайн</b><p>Свои звуки в синтезаторе вместо готовых пресетов.</p></div>
+        <div class="panel"><b>Теория</b><p>Лады, аккорды и мелодия чуть глубже, чем в уроке 0.4.</p></div>
+        <div class="panel"><b>Продажа битов</b><p>Лицензии, площадки и как не потерять права на свою музыку.</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="index.html"><b>ex</b>hale</a><p>Бесплатный маршрут от установки программы до первого бита и сведённого куплета.</p></div>
+      <div><h3>Учиться</h3><ul><li><a href="route.html">Маршрут</a></li><li><a href="lesson.html?id=0.1">Первый урок</a></li><li><a href="guides.html">Памятки</a></li></ul></div>
+      <div><h3>Проект</h3><ul><li><a href="about.html">О проекте</a></li><li><a href="https://forms.yandex.ru/u/6b13140c2c4f8986284bb181" target="_blank" rel="noopener">Опрос для новичков</a></li></ul></div>
+    </div>
+    <div class="foot-line"><span>exhale · 2026</span><span>Сделано в Санкт-Петербурге</span></div>
+  </div>
+</footer>
+
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
