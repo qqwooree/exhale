@@ -142,6 +142,114 @@
     setTimeout(function () { requestAnimationFrame(step); }, 400);
   });
 
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // режет текст элемента на слова или буквы, не трогая вложенные теги; серебро переходит на кусочки
+  function chop(root, byLetter) {
+    var i = 0, silvered = [];
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) { walk(n); return; }
+        if (n.nodeType !== 3 || !n.nodeValue.trim()) return;
+        var silver = n.parentNode.classList && n.parentNode.classList.contains('silver');
+        if (silver) silvered.push(n.parentNode);
+        var parts = byLetter ? n.nodeValue.split('') : n.nodeValue.split(/([ \t\n\r]+)/);
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (p) {
+          if (!p) return;
+          if (/^[ \t\n\r]+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+          var s = document.createElement('span');
+          s.textContent = p;
+          s.style.setProperty('--i', i++);
+          if (silver) s.className = 'silver';
+          if (byLetter) { s.className += ' l'; frag.appendChild(s); return; }
+          var w = document.createElement('span');
+          w.className = 'w';
+          w.appendChild(s);
+          frag.appendChild(w);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    })(root);
+    silvered.forEach(function (el) { el.classList.remove('silver'); });
+  }
+
+  if (!still) {
+    // заголовки выезжают по словам, когда доходят до экрана
+    var heads = document.querySelectorAll('.hero h1, .page-head h1, main h2');
+    var show = function (el) { el.classList.add('shown'); };
+    var hio = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); hio.unobserve(en.target); } });
+    }, { threshold: 0.2 }) : null;
+    heads.forEach(function (h) {
+      chop(h, false);
+      h.classList.add('hsplit');
+      if (hio) hio.observe(h); else show(h);
+    });
+
+    // крупное слово по буквам
+    document.querySelectorAll('[data-letters]').forEach(function (el) {
+      el.setAttribute('role', 'img');
+      el.setAttribute('aria-label', el.textContent.trim());
+      chop(el, true);
+    });
+
+    // эквалайзер на линии шапки страницы
+    document.querySelectorAll('[data-eq]').forEach(function (head) {
+      var eq = document.createElement('div');
+      eq.className = 'eq';
+      eq.setAttribute('aria-hidden', 'true');
+      var n = window.innerWidth < 700 ? 48 : 120;
+      for (var k = 0; k < n; k++) {
+        var bar = document.createElement('i');
+        var env = 0.25 + 0.75 * Math.pow(Math.sin(Math.PI * (k + 0.5) / n), 1.5);
+        bar.style.setProperty('--h', (env * (0.35 + Math.random() * 0.65)).toFixed(2));
+        bar.style.setProperty('--t', (0.9 + Math.random() * 1.4).toFixed(2) + 's');
+        bar.style.setProperty('--dl', (-Math.random() * 2).toFixed(2) + 's');
+        eq.appendChild(bar);
+      }
+      head.appendChild(eq);
+    });
+
+    // хромированный шар на главной слегка тянется за мышкой
+    var breath = document.querySelector('.breath');
+    if (breath && fine) {
+      window.addEventListener('pointermove', function (e) {
+        breath.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
+        breath.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
+      }, { passive: true });
+    }
+  }
+
+  // тонкая полоса под шапкой: сколько страницы прокручено
+  var top = document.querySelector('header.top');
+  if (top && !still) {
+    var line = document.createElement('div');
+    line.className = 'scroll-line';
+    top.appendChild(line);
+    var ticking = false;
+    var upd = function () {
+      ticking = false;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      line.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  // карточки подсвечиваются под мышкой
+  if (fine) {
+    document.querySelectorAll('.panel, .how-card').forEach(function (el) {
+      el.classList.add('lit');
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--x', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
   window.exhaleRender = render;
   window.exhaleMark = function (id) { done[id] = true; save(done); render(); };
   render();

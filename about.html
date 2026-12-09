@@ -22,8 +22,19 @@
 .sec.alt { background: var(--surface); }
 
 /* название */
-.word { font-size: clamp(5rem, 2rem + 13vw, 15rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.85; }
+.word { font-size: clamp(5rem, 2rem + 13vw, 15rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
 .word span { font-weight: 300; }
+.word + p { margin-top: 2.4rem; }
+
+/* дышащий круг: 4 секунды вдох, 4 секунды выдох */
+.lungs { position: relative; width: clamp(150px, 18vw, 210px); aspect-ratio: 1; margin: 3rem 0 3rem; display: grid; place-items: center; }
+.lungs i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(17,17,19,0.16); animation: lungs 8s ease-in-out infinite; }
+.lungs i:nth-child(2) { inset: 16%; border-color: rgba(17,17,19,0.24); animation-delay: -0.25s; }
+.lungs i:nth-child(3) { inset: 32%; border: none; background: var(--chrome); box-shadow: 0 26px 40px -24px rgba(17,17,19,0.55), inset -6px -8px 18px rgba(17,17,19,0.25); animation-delay: -0.5s; }
+@keyframes lungs { 0%, 100% { transform: scale(0.72); } 50% { transform: scale(1); } }
+.lungs span { position: absolute; bottom: -2rem; left: 50%; translate: -50% 0; font-size: var(--step-small); letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); animation: in-out 8s linear infinite; }
+.lungs span + span { animation-delay: -4s; }
+@keyframes in-out { 0%, 46% { opacity: 1; } 50%, 96% { opacity: 0; } 100% { opacity: 1; } }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 2.4rem; }
 .pair div { background: var(--bg); padding: clamp(1.4rem, 3vw, 2.2rem); }
 .pair b { display: block; font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; }
@@ -109,7 +120,7 @@
   <section class="page-head">
     <div class="wrap" data-enter>
       <nav class="crumbs" aria-label="Вы здесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span>О проекте</span></nav>
-      <div class="word" style="margin-top:2rem"><span class="silver">ex</span><span>hale</span></div>
+      <div class="word" style="margin-top:2rem" data-letters><span class="silver">ex</span><span>hale</span></div>
       <p>Бесплатная платформа, где новичок без опыта проходит путь от установки программы до первого готового трека.</p>
     </div>
   </section>
@@ -119,6 +130,7 @@
       <div>
         <div class="eyebrow">название</div>
         <h2>Почему «выдох»</h2>
+        <div class="lungs" aria-hidden="true"><i></i><i></i><i></i><span>вдох</span><span>выдох</span></div>
       </div>
       <div>
         <p>Учиться — это набирать воздух: смотреть, слушать, запоминать. Но музыка появляется только тогда, когда выпускаешь своё. Поэтому в каждом уроке есть обе половины.</p>
