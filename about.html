@@ -9,9 +9,7 @@
 <meta property="og:image" content="https://qqwooree.github.io/exhale/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9d9de' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f3f3f4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -22,7 +20,7 @@
 .sec.alt { background: var(--surface); }
 
 /* название */
-.word { font-size: clamp(5rem, 2rem + 13vw, 15rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; }
+.word { font-size: clamp(3.4rem, 1.4rem + 9.6vw, 11.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
 .word span { font-weight: 300; }
 .word + p { margin-top: 2.4rem; }
 
@@ -37,7 +35,7 @@
 @keyframes in-out { 0%, 46% { opacity: 1; } 50%, 96% { opacity: 0; } 100% { opacity: 1; } }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 2.4rem; }
 .pair div { background: var(--bg); padding: clamp(1.4rem, 3vw, 2.2rem); }
-.pair b { display: block; font-size: 2rem; font-weight: 300; letter-spacing: -0.03em; }
+.pair b { display: block; font-size: 1.6rem; font-weight: 300; letter-spacing: -0.01em; }
 .pair p { font-size: 0.95rem; margin-top: 0.6rem; }
 
 /* люди */
