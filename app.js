@@ -95,6 +95,8 @@
   var menu = document.getElementById('menu');
   if (btn && menu) {
     var set = function (open) {
+      // на телефоне шапка не прилипает: меню открывается под ней, поэтому сначала к началу страницы
+      if (open && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
       menu.hidden = !open;

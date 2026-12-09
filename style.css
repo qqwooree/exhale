@@ -157,23 +157,22 @@ p { max-width: 62ch; color: var(--muted); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
 
 /* шапка */
-/* Во встроенном браузере Telegram (и в Safari) на iPhone страница прокручивается под прозрачной панелью
-   с адресом, а шапка прилипает ниже неё. Поэтому на телефонах шапка сплошная, без размытия (размытие
-   в WebKit обрезает всё, что выходит за шапку), и тень цвета фона закрывает полэкрана над ней */
+/* На телефонах шапка стоит вверху страницы и уезжает при прокрутке. Во встроенном браузере Telegram
+   на iPhone прилипшая шапка вставала ниже его прозрачной панели с адресом, и в щели над ней был виден
+   текст; закрасить щель не выходит, WebKit там ничего не рисует. Прилипает только на компьютере */
 header.top {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 20;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 -30vh 0 30vh var(--bg);
 }
 @media (hover: hover) and (pointer: fine) {
-  header.top { background: rgba(246, 246, 244, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: none; }
+  header.top { position: sticky; top: 0; background: rgba(246, 246, 244, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 }
-header.top::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 50vh;
-  background: var(--bg); pointer-events: none;
+@media not all and (hover: hover) and (pointer: fine) {
+  html { scroll-padding-top: 1rem; }
+  /* полоска прокрутки на телефоне висит у верхнего края сама по себе */
+  header.top .scroll-line { position: fixed; top: 0; bottom: auto; z-index: 30; }
 }
 .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header); gap: 1rem; }
 .logo { font-weight: 300; font-size: 1.45rem; letter-spacing: 0.04em; text-decoration: none; }
