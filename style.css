@@ -166,6 +166,12 @@ header.top {
   background: rgba(246, 246, 244, 0.78);
   border-bottom: 1px solid var(--line);
 }
+/* сплошная полоса над шапкой, уходит вверх за край экрана: во встроенном браузере Telegram на iPhone
+   страница прокручивается под его прозрачной панелью с адресом, и без полосы над шапкой просвечивает текст */
+header.top::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 50vh;
+  background: var(--bg); pointer-events: none;
+}
 .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header); gap: 1rem; }
 .logo { font-weight: 300; font-size: 1.45rem; letter-spacing: 0.04em; text-decoration: none; }
 .logo b { font-weight: 800; }
