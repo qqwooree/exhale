@@ -11,8 +11,19 @@
   var prev = all[i - 1], next = all[i + 1];
   var href = function (l) { return 'lesson.html?id=' + encodeURIComponent(l.id); };
   var $ = function (s) { return document.getElementById(s); };
-  // видео лежат на самом сайте, в папке video/ (CSP тоже разрешает только свои файлы)
-  var video = /^video\/[A-Za-z0-9._-]+\.(mp4|webm)$/.test(L.video || '') ? L.video : '';
+  // видео: ролик Rutube (обычная ссылка или ссылка на плеер) или файл из папки video/ на сайте.
+  // Всё остальное не показываем; в CSP тоже разрешён только Rutube
+  var rutube = function (u) {
+    try {
+      var x = new URL(u);
+      var m = x.pathname.match(/^\/(?:video|play\/embed)\/([0-9a-f]{32})\/?$/);
+      if (x.protocol !== 'https:' || !/^(www\.)?rutube\.ru$/.test(x.hostname) || !m) return '';
+      var p = x.searchParams.get('p');  // ключ доступа для роликов «по ссылке»
+      return 'https://rutube.ru/play/embed/' + m[1] + (p && /^[A-Za-z0-9_-]+$/.test(p) ? '?p=' + p : '');
+    } catch (e) { return ''; }
+  };
+  var embed = L.video ? rutube(L.video) : '';
+  var file = !embed && /^video\/[A-Za-z0-9._-]+\.(mp4|webm)$/.test(L.video || '') ? L.video : '';
 
   document.title = 'Урок ' + L.num + '. ' + L.title + ' — exhale';
   $('title').textContent = L.title;
@@ -21,8 +32,10 @@
   $('crumb-path').href = 'route.html#' + P.id;
   $('meta').innerHTML = '<span>урок ' + L.num + '</span><span>' + P.name + '</span><span>10–15 минут</span>' + (L.guest ? '<span>с гостем-музыкантом</span>' : '');
 
-  $('player').innerHTML = video
-    ? '<video src="' + video + '" controls preload="metadata" playsinline aria-label="Видео урока ' + L.num + '"></video>'
+  $('player').innerHTML = embed
+    ? '<iframe src="' + embed + '" title="Видео урока ' + L.num + '" allow="clipboard-write; autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>'
+    : file
+    ? '<video src="' + file + '" controls preload="metadata" playsinline aria-label="Видео урока ' + L.num + '"></video>'
     : '<div class="soon"><div class="rings" aria-hidden="true"><i></i><i></i></div><div class="n silver" aria-hidden="true">' + L.num + '</div>' +
       '<b>Видео выйдет в январе 2027</b><p>Уроки записываются по порядку. ' + (C ? 'Конспект и задание уже здесь.' : 'Пока можно пройти уроки, которые уже готовы.') + '</p></div>';
 
