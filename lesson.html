@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="exhale-version" content="20261216175757">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="exhale-version" content="20261219014402">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Урок — exhale</title>
 <meta name="description" content="Урок маршрута exhale: видео, конспект, частые ошибки и задание.">
@@ -11,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9d9de' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f3f3f4'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261216175757">
+<link rel="stylesheet" href="style.css?v=20261219014402">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 .page-head { border-bottom: none; padding-bottom: 2.5rem; }
@@ -26,7 +28,7 @@
   border: 1px solid var(--line);
   background: radial-gradient(90% 120% at 20% 0%, rgba(255,255,255,0.10), transparent 55%), linear-gradient(160deg, #1c1c20, #0b0b0c); color: #f3f3f4; box-shadow: var(--shadow);
 }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0a0a0b; }
 .soon { position: absolute; inset: 0; display: grid; align-content: end; padding: clamp(1.4rem, 4vw, 3rem); }
 .soon .n { position: absolute; right: clamp(1rem, 3vw, 2.5rem); top: 50%; transform: translateY(-50%); font-size: clamp(4.6rem, 2.4rem + 11vw, 12.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; opacity: 0.9; }
 .soon .n { background: linear-gradient(120deg, #fafafa 0%, #a9a9b0 38%, #ececee 55%, #85858c 100%); -webkit-background-clip: text; background-clip: text; }
@@ -160,75 +162,8 @@
   </div>
 </footer>
 
-<script src="lessons.js?v=20261216175757"></script>
-<script>
-/* собирает страницу урока по ?id= из lessons.js */
-(function () {
-  var D = window.EXHALE;
-  var id = new URLSearchParams(location.search).get('id');
-  var all = D.lessons;
-  var i = all.findIndex(function (l) { return l.id === id; });
-  if (i < 0) i = 0;
-  var L = all[i];
-  var P = D.paths.find(function (p) { return p.id === L.path; });
-  var C = D.content[L.id];
-  var prev = all[i - 1], next = all[i + 1];
-  var href = function (l) { return 'lesson.html?id=' + encodeURIComponent(l.id); };
-  var $ = function (s) { return document.getElementById(s); };
-
-  document.title = 'Урок ' + L.num + '. ' + L.title + ' — exhale';
-  $('title').textContent = L.title;
-  $('can').textContent = 'После урока: ' + L.can.charAt(0).toLowerCase() + L.can.slice(1) + '.';
-  $('crumb-path').textContent = P.name;
-  $('crumb-path').href = 'route.html#' + P.id;
-  $('meta').innerHTML = '<span>урок ' + L.num + '</span><span>' + P.name + '</span><span>10–15 минут</span>' + (L.guest ? '<span>с гостем-музыкантом</span>' : '');
-
-  $('player').innerHTML = L.video
-    ? '<iframe src="' + L.video + '" title="Видео урока ' + L.num + '" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>'
-    : '<div class="soon"><div class="rings" aria-hidden="true"><i></i><i></i></div><div class="n silver" aria-hidden="true">' + L.num + '</div>' +
-      '<b>Видео выйдет в январе 2027</b><p>Уроки записываются по порядку. ' + (C ? 'Конспект и задание уже здесь.' : 'Пока можно пройти уроки, которые уже готовы.') + '</p></div>';
-
-  var html = '';
-  if (C) {
-    html += '<div class="block"><div class="eyebrow">что получим в конце</div><p class="goal" style="margin-top:1rem">' + C.goal + '</p></div>';
-    html += '<div class="block"><h2>Конспект</h2><dl class="terms">' +
-      C.notes.map(function (n) { return '<div><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>'; }).join('') + '</dl>' +
-      '<ol class="chain" aria-label="Как из звуков получается трек">' + C.chain.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ol></div>';
-    html += '<div class="block"><h2>Частые ошибки</h2><ul class="mistakes">' +
-      C.mistakes.map(function (m, k) { return '<li><span>0' + (k + 1) + '</span>' + m + '</li>'; }).join('') + '</ul></div>';
-    html += '<div class="block task panel edge"><div class="tag">выдох</div><h2 style="margin-top:0.6rem">Задание</h2><p>' + C.task + '</p>' +
-      '<div class="actions">' + (next
-        ? '<a class="btn" id="finish" href="' + href(next) + '">Готово, дальше: ' + next.num + ' <span class="arrow" aria-hidden="true">→</span></a>'
-        : '<a class="btn" id="finish" href="route.html">Готово, к маршруту <span class="arrow" aria-hidden="true">→</span></a>') +
-      '</div></div>';
-  } else {
-    html += '<div class="block pending"><div class="eyebrow">урок готовится</div><h2 style="margin-top:1rem">Что будет в уроке</h2>' +
-      '<p class="goal">' + L.can + '.</p><p>Видео, конспект и задание появятся вместе с выходом урока. Все уроки строятся одинаково: сначала готовый результат, потом шаги, частые ошибки и задание.</p></div>' +
-      '<div class="block"><a class="btn" href="' + href(all.find(function (l) { return D.content[l.id]; })) + '">Открыть готовый урок 0.1 <span class="arrow" aria-hidden="true">→</span></a></div>';
-  }
-  $('content').innerHTML = html;
-
-  // боковая колонка: прогресс пути, отметка, список уроков пути
-  $('side-progress').setAttribute('data-progress', P.id);
-  $('side-path').textContent = 'путь «' + P.name + '»';
-  $('toggle').setAttribute('data-toggle', L.id);
-  $('side-title').textContent = P.name;
-  $('side-list').setAttribute('data-path-list', P.id);
-
-  $('pager').innerHTML =
-    (prev ? '<a class="card panel" href="' + href(prev) + '"><small>← предыдущий</small><b>' + prev.num + '. ' + prev.title + '</b></a>' : '<span class="empty"></span>') +
-    (next ? '<a class="card panel next" href="' + href(next) + '"><small>следующий →</small><b>' + next.num + '. ' + next.title + '</b></a>' : '<a class="card panel next" href="route.html"><small>конец маршрута →</small><b>Вернуться к маршруту</b></a>');
-
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('#finish') && window.exhaleMark) window.exhaleMark(L.id);
-  });
-  window.EXHALE_CURRENT = L.id;
-})();
-</script>
-<script src="app.js?v=20261216175757"></script>
-<script>
-  var cur = document.querySelector('#side-list [data-lesson="' + window.EXHALE_CURRENT + '"]');
-  if (cur) cur.setAttribute('aria-current', 'true');
-</script>
+<script src="lessons.js?v=20261219014402"></script>
+<script src="lesson.js?v=20261219014402"></script>
+<script src="app.js?v=20261219014402"></script>
 </body>
 </html>
