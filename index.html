@@ -2,9 +2,9 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; frame-src https://rutube.ru; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; trusted-types exhale; require-trusted-types-for 'script'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="exhale-version" content="20261219015100">
+<meta name="exhale-version" content="20261225031836">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>exhale — выдохни свой первый трек</title>
 <meta name="description" content="Бесплатный пошаговый маршрут: как с нуля сделать первый бит и свести куплет. Для подростков и всех, кто начинает.">
@@ -16,173 +16,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23d9d9de' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f3f3f4'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261219015100">
+<link rel="stylesheet" href="style.css?v=20261225031836">
+<link rel="stylesheet" href="index.css?v=20261225031836">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-/* первый экран */
-.hero { position: relative; min-height: calc(100svh - var(--header)); display: grid; align-items: center; padding-block: clamp(3rem, 2rem + 4vw, 6rem); overflow: hidden; }
-.hero::before {
-  content: ""; position: absolute; right: -10%; top: -20%; width: 70%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0.6) 35%, transparent 70%); pointer-events: none;
-}
-.hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.hero h1 { margin: 1.4rem 0 2.2rem; }
-.hero p { font-size: 1.15rem; }
-.hero-actions { display: flex; align-items: center; gap: 1.8rem; margin-top: 2.4rem; flex-wrap: wrap; }
-.facts { display: flex; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 3.2rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
-.facts div { font-size: var(--step-small); color: var(--muted); }
-.facts strong { display: block; font-size: 1.45rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-
-/* дыхание: хромированный шар, кольца вдыхают и выдыхают, по орбите идёт точка */
-.breath { position: relative; aspect-ratio: 1; width: 100%; max-width: 460px; justify-self: end; display: grid; place-items: center; }
-.ring { --k: 8; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(17,17,19,0.10); animation: breathe var(--breath) var(--ease) infinite;
-  translate: calc(var(--mx, 0) * var(--k) * 1px) calc(var(--my, 0) * var(--k) * 1px); transition: translate 0.9s var(--ease); }
-.ring:nth-child(2) { --k: 16; inset: 12%; border-color: rgba(17,17,19,0.14); animation-delay: -0.4s; }
-.ring:nth-child(3) { --k: 26; inset: 24%; border-color: rgba(17,17,19,0.22); animation-delay: -0.8s; }
-.ring:nth-child(4) {
-  --k: 42; inset: 36%; border: none; background: var(--chrome);
-  box-shadow: 0 46px 60px -34px rgba(17,17,19,0.55), inset -10px -14px 30px rgba(17,17,19,0.25);
-  animation-delay: -1.2s;
-}
-@keyframes breathe { 0%, 100% { transform: scale(0.82); opacity: 0.6; } 45%, 55% { transform: scale(1); opacity: 1; } }
-.orbit { position: absolute; inset: 6%; border-radius: 50%; animation: spin 24s linear infinite; }
-.orbit::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 5px rgba(17,17,19,0.06); }
-@keyframes spin { to { transform: rotate(360deg); } }
-.breath-label { position: absolute; bottom: -2.2rem; font-size: var(--step-small); letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
-.breath-label span { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; animation: word var(--breath) linear infinite; }
-.breath-label span + span { animation-name: word2; }
-@keyframes word  { 0%, 44% { opacity: 1; } 50%, 94% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes word2 { 0%, 44% { opacity: 0; } 50%, 94% { opacity: 1; } 100% { opacity: 0; } }
-
-/* знакомо? */
-.pain-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.pain ul { list-style: none; margin-top: 2rem; }
-.pain li { padding: 1.3rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 2.4rem 1fr; color: var(--text); }
-.pain li span { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); margin-top: 0.6rem; }
-.quote { margin-top: 4rem; box-shadow: var(--shadow); }
-.quote .big { font-size: clamp(3.4rem, 2.6rem + 3.4vw, 6rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
-.quote p { color: var(--text); font-size: 1.2rem; margin-top: 1rem; }
-.quote cite { display: block; margin-top: 1.4rem; font-style: normal; font-size: var(--step-small); color: var(--muted); }
-
-/* вдох и выдох */
-.how { border-top: 1px solid var(--line); }
-.how-head { max-width: 720px; }
-.how-head p { margin-top: 1.2rem; }
-.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3.5rem; }
-.how-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.8rem, 4vw, 3.2rem); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
-.how-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-.how-card .tag { font-size: 2.4rem; font-weight: 300; letter-spacing: -0.02em; }
-.how-card ol { list-style: none; margin-top: 1.6rem; display: grid; gap: 1rem; }
-.how-card li { display: grid; grid-template-columns: 2rem 1fr; color: var(--text); }
-.how-card li b { color: var(--muted); font-weight: 400; font-size: var(--step-small); padding-top: 0.15rem; }
-.how-card li small { display: block; color: var(--muted); font-size: 0.92rem; }
-
-/* драм-машина */
-.try { background: var(--surface); border-block: 1px solid var(--line); }
-.try-head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
-.try-head p { justify-self: end; }
-.try .seq { margin-top: 3rem; }
-.controls { display: flex; align-items: center; gap: 1rem 1.6rem; flex-wrap: wrap; padding-bottom: 1.2rem; margin-bottom: 0.4rem; border-bottom: 1px solid var(--line); }
-.controls .small-links { margin: 0 0 0 auto; }
-.controls .btn { min-width: 9.5rem; }
-.tempo { display: grid; gap: 0.3rem; font-size: var(--step-small); color: var(--muted); }
-.tempo b { color: var(--text); font-variant-numeric: tabular-nums; }
-.tempo input { width: 160px; accent-color: var(--ink); }
-.small-links { display: flex; gap: 1.2rem; font-size: 0.95rem; }
-.small-links button { background: none; border: none; font: inherit; color: var(--muted); cursor: pointer; padding: 0.6rem 0; min-height: 44px; transition: color 0.2s; }
-.small-links button:hover { color: var(--text); }
-.seq { background: var(--bg); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: clamp(1rem, 2.5vw, 1.8rem); box-shadow: var(--shadow); display: grid; gap: 0.9rem; }
-.track { display: grid; grid-template-columns: 4.2rem 1fr; align-items: center; gap: 0.6rem; }
-.inst { font-size: var(--step-small); font-weight: 600; }
-.steps { display: grid; grid-template-columns: repeat(16, 1fr); gap: 5px; }
-.step {
-  aspect-ratio: 1; min-height: 28px; border-radius: 7px; border: 1px solid var(--line-strong);
-  background: var(--surface); cursor: pointer; padding: 0;
-  transition: background 0.15s, transform 0.15s var(--ease), border-color 0.15s;
-}
-.step:nth-child(4n+1) { border-color: rgba(17,17,19,0.32); }
-.step:hover { transform: translateY(-1px); border-color: var(--ink); }
-.step[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
-.step.now { box-shadow: 0 0 0 2px rgba(17,17,19,0.18); }
-.step.now[aria-pressed="true"] { background: #4a4a50; transform: scale(0.9); }
-.ruler { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.6rem; }
-.ruler div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; }
-
-/* маршрут */
-.route-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; }
-.route-head p { margin-top: 1rem; }
-.paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3.5rem; align-items: start; }
-.path.first { border-color: var(--line-strong); box-shadow: var(--shadow); }
-.path-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
-.path-head span { font-size: var(--step-small); color: var(--muted); }
-.path > p { font-size: 0.95rem; margin-bottom: 1.2rem; }
-.result { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
-.result b { color: var(--text); font-weight: 600; }
-.route-foot { margin-top: 2.4rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-.route-foot p { font-size: 0.92rem; }
-
-/* автор */
-.author { border-top: 1px solid var(--line); }
-.author-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-/* пиксельный персонаж автора: улыбается, при наведении смеётся */
-.portrait {
-  aspect-ratio: 4 / 5; border-radius: var(--radius); border: 1px solid var(--line);
-  background: radial-gradient(120% 80% at 30% 10%, #ffffff, transparent 60%), linear-gradient(160deg, #f1f1ee, #dcdcd8);
-  display: grid; place-items: center; overflow: hidden; box-shadow: var(--shadow);
-}
-.portrait .face { grid-area: 1 / 1; width: 74%; height: auto; image-rendering: pixelated; transition: opacity 0.25s var(--ease), transform 0.5s var(--ease); }
-.portrait .laugh { opacity: 0; }
-.portrait:hover .face { transform: translateY(-4px) scale(1.02); }
-.portrait:hover .laugh { opacity: 1; }
-.portrait:hover .face:not(.laugh) { opacity: 0; }
-.author-grid h2 { margin-bottom: 1.4rem; }
-.author-grid p + p { margin-top: 1rem; }
-.creds { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2.4rem; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-.creds li { font-size: var(--step-small); color: var(--muted); max-width: 11rem; }
-.creds b { display: block; font-size: 1.45rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; }
-.creds li[hidden] { display: none; }
-.author-links { display: flex; align-items: center; gap: 1.2rem 1.8rem; flex-wrap: wrap; margin-top: 2rem; }
-
-/* вопросы */
-.faq { border-top: 1px solid var(--line); }
-.faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 6vw, 6rem); }
-
-/* финал: тёмная полоса для контраста */
-.final { text-align: center; background: var(--ink); color: var(--on-ink); }
-.final .eyebrow, .final p { color: #a6a6ad; }
-.final .silver { background: linear-gradient(120deg, #fafafa 0%, #a9a9b0 38%, #ececee 55%, #85858c 100%); -webkit-background-clip: text; background-clip: text; }
-.final h2 { font-size: clamp(2.8rem, 1.4rem + 6vw, 7rem); line-height: 0.98; }
-.final p { margin: 1.6rem auto 2.4rem; }
-.final .btn { background: var(--on-ink); color: var(--ink); border-color: var(--on-ink); }
-.final .btn:hover { box-shadow: 0 14px 34px -14px rgba(255,255,255,0.45); }
-.final :focus-visible { outline-color: var(--on-ink); }
-
-@media (max-width: 900px) {
-  .hero { min-height: 0; }
-  .hero::before { width: 120%; right: -40%; top: 30%; }
-  .hero-grid, .pain-grid, .author-grid, .faq-grid, .try-head { grid-template-columns: 1fr; }
-  .try-head p { justify-self: start; }
-  .breath { justify-self: center; max-width: 300px; margin-top: 1rem; }
-  .paths, .how-grid { grid-template-columns: 1fr; }
-  .quote { margin-top: 0; }
-  .portrait { max-width: 360px; }
-}
-@media (max-width: 600px) {
-  .track { grid-template-columns: 1fr; gap: 0.4rem; }
-  .steps { grid-template-columns: repeat(8, 1fr); gap: 6px; }
-  .step { min-height: 34px; }
-  .ruler { display: none; }
-  .tempo input { width: 100%; }
-  .tempo { flex: 1 1 100%; }
-  .controls .small-links { margin-left: 0; }
-}
-@media (max-width: 480px) {
-  .facts { gap: 1.2rem; flex-wrap: wrap; }
-  .hero-actions { gap: 1.2rem; }
-  .hero-actions .link { margin-inline: auto; }
-}
-@media (prefers-reduced-motion: reduce) { .breath-label span + span { display: none; } }
-</style>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
@@ -259,7 +95,7 @@
           <li><span></span>Через неделю всё надоедает, и программа так и лежит на рабочем столе.</li>
         </ul>
       </div>
-      <figure class="quote panel edge rise" style="--d:.12s">
+      <figure class="d-12 quote panel edge rise">
         <div class="big silver">50%</div>
         <p>пользователей пробной версии FL Studio младше 20&nbsp;лет, и многие из них не переходят в другую программу, а просто бросают музыку.</p>
         <cite>Константин Кёнке, генеральный директор Image-Line (разработчик FL Studio), интервью MusicTech, 2025</cite>
@@ -282,7 +118,7 @@
             <li><b>02</b><span>Короткий конспект<small>Чтобы вернуться и подсмотреть, не пересматривая ролик</small></span></li>
           </ol>
         </div>
-        <div class="how-card rise" style="--d:.12s">
+        <div class="d-12 how-card rise">
           <div class="tag">выдох</div>
           <ol>
             <li><b>03</b><span>Задание<small>Маленький кусочек твоего будущего трека</small></span></li>
@@ -302,7 +138,7 @@
         </div>
         <p>Это урок Б1 в миниатюре. Нажимай клетки, и бочка, клэп и хэты сыграют твой паттерн. Ничего устанавливать не нужно, звук рождается прямо в браузере.</p>
       </div>
-      <div class="seq rise" style="--d:.12s" role="group" aria-label="Драм-машина: 3 инструмента по 16 шагов">
+      <div class="d-12 seq rise" role="group" aria-label="Драм-машина: 3 инструмента по 16 шагов">
         <div class="controls">
           <button class="btn" type="button" id="play" aria-pressed="false"><span id="play-label">Играть</span></button>
           <label class="tempo" for="bpm">Темп: <b><span id="bpm-val">90</span> BPM</b><input id="bpm" type="range" min="70" max="160" value="90"></label>
@@ -337,19 +173,19 @@
         <div class="path panel first rise">
           <div class="path-head"><h3>Старт</h3><span>4 урока</span></div>
           <p>Общий для всех. Программа, главные окна и базовая грамота.</p>
-          <ul class="lessons" data-path-list="start"></ul>
+          <ul class="lessons" data-path-list="start"><li class="late">Список уроков не загрузился. Проверь интернет и обнови страницу.</li></ul>
           <div class="result">Итог: <b>понимаешь, как устроена программа</b></div>
         </div>
-        <div class="path panel rise" style="--d:.1s">
+        <div class="d-1 path panel rise">
           <div class="path-head"><h3>Битмейкер</h3><span>6 уроков</span></div>
           <p>От первого ритма до целого бита.</p>
-          <ul class="lessons" data-path-list="beat"></ul>
+          <ul class="lessons" data-path-list="beat"><li class="late">Список уроков не загрузился. Проверь интернет и обнови страницу.</li></ul>
           <div class="result">Итог: <b>готовый первый бит в mp3</b></div>
         </div>
-        <div class="path panel rise" style="--d:.2s">
+        <div class="d-2 path panel rise">
           <div class="path-head"><h3>Звукарь</h3><span>6 уроков</span></div>
           <p>Запись голоса и сведение дома.</p>
-          <ul class="lessons" data-path-list="sound"></ul>
+          <ul class="lessons" data-path-list="sound"><li class="late">Список уроков не загрузился. Проверь интернет и обнови страницу.</li></ul>
           <div class="result">Итог: <b>сведённый куплет в mp3</b></div>
         </div>
       </div>
@@ -366,7 +202,7 @@
         <img class="face" src="img/qq-smile.png" width="607" height="640" alt="Пиксельный персонаж qqwooree" loading="lazy">
         <img class="face laugh" src="img/qq-laugh.png" width="592" height="640" alt="" aria-hidden="true" loading="lazy">
       </div>
-      <div class="rise" style="--d:.12s">
+      <div class="d-12 rise">
         <div class="eyebrow">автор</div>
         <h2>qqwooree</h2>
         <p>Битмейкер и звукорежиссёр. Свожу треки артистам, в том числе severniy47, и эти треки вышли на музыкальных площадках. В TikTok объясняю плагины FL Studio простым языком за минуту. Новички пишут в комментариях, где застряли, и из этих вопросов вырос маршрут exhale.</p>
@@ -391,7 +227,7 @@
       <div class="rise">
         <h2>Перед тем как начать</h2>
       </div>
-      <div class="rise" style="--d:.1s">
+      <div class="d-1 rise">
         <details>
           <summary>Это правда бесплатно?</summary>
           <p>Да. Уроки лежат на VK Видео, сайт открыт всем, регистрация не нужна.</p>
@@ -437,8 +273,9 @@
   </div>
 </footer>
 
-<script src="lessons.js?v=20261219015100"></script>
-<script src="app.js?v=20261219015100"></script>
-<script src="beat.js?v=20261219015100"></script>
+<script src="core.js?v=20261225031836"></script>
+<script src="lessons.js?v=20261225031836"></script>
+<script src="app.js?v=20261225031836"></script>
+<script src="beat.js?v=20261225031836"></script>
 </body>
 </html>

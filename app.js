@@ -3,11 +3,17 @@
   var KEY = 'exhale-done';
   var data = window.EXHALE || { lessons: [] };
   var lessons = data.lessons;
+  var el = window.exhaleEl;
 
+  // из браузера берём только отметки настоящих уроков: испорченная или чужая запись ничего не ломает
   function load() {
-    try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+    var saved = null, ok = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    lessons.forEach(function (l) { if (saved && saved[l.id] === true) ok[l.id] = true; });
+    return ok;
   }
   function save(done) {
+    if (!lessons.length) return;
     try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
   }
   var done = load();
@@ -21,19 +27,26 @@
   document.querySelectorAll('[data-path-list]').forEach(function (ul) {
     var path = ul.getAttribute('data-path-list');
     var detailed = ul.hasAttribute('data-detailed');
-    ul.innerHTML = lessons.filter(function (l) { return l.path === path; }).map(function (l) {
-      var href = 'lesson.html?id=' + encodeURIComponent(l.id);
-      if (!detailed) {
-        return '<li><a class="lesson" href="' + href + '" data-lesson="' + l.id + '">' +
-          '<span class="num">' + l.num + '</span><span class="title">' + l.title + '</span>' +
-          '<span class="check" aria-hidden="true"></span><span class="sr" data-sr></span></a></li>';
-      }
-      return '<li><a class="row" href="' + href + '" data-lesson="' + l.id + '">' +
-        '<span class="num">' + l.num + '</span>' +
-        '<span class="row-text"><span class="title">' + l.title + '</span><span class="can">' + l.can + '</span></span>' +
-        '<span class="row-meta">' + (l.guest ? '<span class="guest">с гостем</span>' : '') +
-        '<span class="check" aria-hidden="true"></span></span><span class="sr" data-sr></span></a></li>';
-    }).join('');
+    var list = lessons.filter(function (l) { return l.path === path; });
+    if (!list.length) return;  // уроки не загрузились: остаётся подсказка .late из разметки
+    ul.textContent = '';
+    list.forEach(function (l) {
+      var num = el('span', { 'class': 'num' }, l.num);
+      var title = el('span', { 'class': 'title' }, l.title);
+      var check = el('span', { 'class': 'check', 'aria-hidden': 'true' });
+      var sr = el('span', { 'class': 'sr', 'data-sr': '' });
+      var kids = detailed ? [
+        num,
+        el('span', { 'class': 'row-text' }, [title, el('span', { 'class': 'can' }, l.can)]),
+        el('span', { 'class': 'row-meta' }, [l.guest && el('span', { 'class': 'guest' }, 'с гостем'), check]),
+        sr
+      ] : [num, title, check, sr];
+      ul.append(el('li', null, el('a', {
+        'class': detailed ? 'row' : 'lesson',
+        href: 'lesson.html?id=' + encodeURIComponent(l.id),
+        'data-lesson': l.id
+      }, kids)));
+    });
   });
 
   function render() {
@@ -66,6 +79,7 @@
     var started = Object.keys(done).length > 0;
     document.querySelectorAll('[data-continue]').forEach(function (a) {
       var target = next || lessons[0];
+      if (!target) return;
       a.href = 'lesson.html?id=' + encodeURIComponent(target.id);
       var label = a.querySelector('[data-continue-label]');
       if (!label) return;
@@ -83,6 +97,11 @@
     save(done);
     render();
   });
+
+  // отметка в другой вкладке или возврат кнопкой «назад»: перечитываем прогресс, чтобы его не затереть
+  var reread = function () { done = load(); render(); };
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === KEY) reread(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) reread(); });
 
   // отметка текущей страницы в меню
   var page = location.pathname.split('/').pop() || 'index.html';
@@ -128,6 +147,8 @@
   } else {
     rise.forEach(function (el) { el.classList.add('in'); });
   }
+  // без этой отметки style.css через 4 секунды сам покажет все блоки
+  document.documentElement.classList.add('ready');
 
   // счётчики цифр на первом экране
   document.querySelectorAll('[data-count-to]').forEach(function (el) {
@@ -260,7 +281,7 @@
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
-        if (!j || !j.v || j.v === ver.content) return;
+        if (!j || !/^\d{14}$/.test(j.v) || j.v === ver.content) return;
         try {
           if (sessionStorage.getItem('exhale-reloaded') === j.v) return;
           sessionStorage.setItem('exhale-reloaded', j.v);

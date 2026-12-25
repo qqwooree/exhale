@@ -1,0 +1,76 @@
+/* exhale — стили страницы about.html */
+.page-head { border-bottom: none; }
+.split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.split p + p { margin-top: 1rem; }
+.sec { border-top: 1px solid var(--line); }
+.sec.alt { background: var(--surface); }
+
+/* название */
+.word { font-size: clamp(3.4rem, 1.4rem + 9.6vw, 11.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.word span { font-weight: 300; }
+.word + p { margin-top: 2.4rem; }
+
+/* дышащий круг: 4 секунды вдох, 4 секунды выдох */
+.lungs { position: relative; width: clamp(150px, 18vw, 210px); aspect-ratio: 1; margin: 3rem 0 3rem; display: grid; place-items: center; }
+.lungs i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(17,17,19,0.16); animation: lungs 8s ease-in-out infinite; }
+.lungs i:nth-child(2) { inset: 16%; border-color: rgba(17,17,19,0.24); animation-delay: -0.25s; }
+.lungs i:nth-child(3) { inset: 32%; border: none; background: var(--chrome); box-shadow: 0 26px 40px -24px rgba(17,17,19,0.55), inset -6px -8px 18px rgba(17,17,19,0.25); animation-delay: -0.5s; }
+@keyframes lungs { 0%, 100% { transform: scale(0.72); } 50% { transform: scale(1); } }
+.lungs span { position: absolute; bottom: -2rem; left: 50%; translate: -50% 0; font-size: var(--step-small); letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); animation: in-out 8s linear infinite; }
+.lungs span + span { animation-delay: -4s; }
+@keyframes in-out { 0%, 46% { opacity: 1; } 50%, 96% { opacity: 0; } 100% { opacity: 1; } }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 2.4rem; }
+.pair div { background: var(--bg); padding: clamp(1.4rem, 3vw, 2.2rem); }
+.pair b { display: block; font-size: 1.6rem; font-weight: 300; letter-spacing: -0.01em; }
+.pair p { font-size: 0.95rem; margin-top: 0.6rem; }
+
+/* люди */
+.me { margin-top: 3rem; padding: clamp(1.6rem, 4vw, 3rem); }
+.people { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 1.2rem; }
+.person { display: grid; grid-template-columns: auto 1fr auto; gap: 1.6rem; align-items: center; }
+.person p { max-width: 60ch; }
+.person-links { display: flex; gap: 0.8rem 1.6rem; flex-wrap: wrap; }
+.deeds { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; margin-top: 2.4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.deeds li { display: grid; gap: 0.5rem; align-content: start; }
+.deeds b { font-size: 1.05rem; letter-spacing: -0.01em; }
+.deeds span { color: var(--muted); font-size: 0.92rem; }
+.deeds em { font-style: normal; font-weight: 600; font-size: 0.95rem; }
+.deeds [hidden] { display: none; }
+.avatar { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong);
+  background: radial-gradient(circle at 35% 30%, #ffffff, transparent 60%), #e4e4e1; overflow: hidden; }
+.avatar img { width: 82%; height: auto; margin-top: 12%; image-rendering: pixelated; }
+.person h3 { font-size: 1.4rem; }
+.person p { margin-top: 0.5rem; font-size: 0.95rem; }
+.guests-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+.guests-list a { text-decoration: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.85rem; min-height: 36px; display: inline-flex; align-items: center; transition: background 0.25s, color 0.25s; }
+.guests-list a:hover { background: var(--text); color: var(--bg); }
+
+/* сроки */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 3rem; border-top: 1px solid var(--line-strong); }
+.steps li { position: relative; padding: 1.6rem 1rem 0 0; }
+.steps li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--text); }
+.steps li.now::before { background: var(--text); box-shadow: 0 0 0 6px rgba(17,17,19,0.08); }
+.steps small { display: block; color: var(--muted); font-size: var(--step-small); text-transform: uppercase; letter-spacing: 0.12em; }
+.steps b { display: block; margin-top: 0.4rem; letter-spacing: -0.01em; }
+.steps span { display: block; color: var(--muted); font-size: 0.92rem; margin-top: 0.3rem; }
+
+/* обратная связь */
+.cta { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 5vw, 4rem); }
+.cta h2 { font-size: clamp(2rem, 1.2rem + 2.8vw, 3.6rem); }
+.cta p { margin-top: 1.2rem; }
+.cta-side { display: grid; gap: 1rem; justify-items: start; }
+.cta-side small { color: var(--muted); font-size: var(--step-small); }
+
+@media (max-width: 900px) {
+  .split, .people, .cta { grid-template-columns: 1fr; }
+  .deeds { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; border-top: none; border-left: 1px solid var(--line-strong); }
+  .steps li { padding: 0 0 1.6rem 1.6rem; }
+  .steps li::before { top: 0.3rem; left: -5px; }
+}
+@media (max-width: 560px) {
+  .pair { grid-template-columns: 1fr; }
+  .person { grid-template-columns: 1fr; }
+  .person-links { justify-self: start; }
+  .deeds { grid-template-columns: 1fr; }
+}

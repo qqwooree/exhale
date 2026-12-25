@@ -1,0 +1,60 @@
+/* exhale — стили страницы route.html */
+.head-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.head-side { display: grid; gap: 1.6rem; }
+
+/* схема маршрута */
+.map { display: grid; grid-template-columns: 1fr minmax(2.5rem, 6rem) 1.15fr minmax(2.5rem, 6rem) 1fr; align-items: center; margin-top: 3.5rem; }
+.node { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.4rem; text-decoration: none; transition: transform 0.3s var(--ease), border-color 0.3s; }
+a.node:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.node.first { border-color: var(--line-strong); }
+.node .eyebrow { font-size: 0.75rem; }
+.node b { display: block; font-size: 1.3rem; letter-spacing: -0.02em; margin-top: 0.3rem; }
+.node small { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+.fork { display: grid; gap: 0.8rem; }
+.wire { height: 1px; background: linear-gradient(90deg, var(--line-strong), rgba(17,17,19,0.4), var(--line-strong)); position: relative; overflow: hidden; }
+.wire::after { content: ""; position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, var(--ink), transparent); animation: pulse 3s var(--ease) infinite; }
+@keyframes pulse { to { left: 100%; } }
+.node.later { opacity: 0.6; }
+
+/* путь */
+.path-sec { border-top: 1px solid var(--line); }
+.path-sec:nth-of-type(odd) { background: var(--surface); }
+.path-sec:nth-of-type(odd) .panel { background: var(--bg); }
+.path-grid { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.path-side { position: sticky; top: calc(var(--header) + 2rem); }
+.path-side p { margin-top: 1.2rem; }
+.path-side .progress { margin-top: 2rem; max-width: 320px; }
+.path-side .result { margin-top: 2rem; font-size: 0.95rem; color: var(--muted); }
+.path-side .result b { color: var(--text); font-weight: 600; }
+.rows { list-style: none; border-top: 1px solid var(--line); }
+.row {
+  display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center;
+  padding: 1.25rem 0.6rem; border-bottom: 1px solid var(--line);
+  text-decoration: none; transition: background 0.25s, padding 0.3s var(--ease);
+}
+.row:hover { background: var(--surface); padding-left: 1rem; }
+.row .num { color: var(--muted); font-size: var(--step-small); }
+.row-text { display: grid; gap: 0.25rem; }
+.row .title { font-weight: 600; }
+.row .can { color: var(--muted); font-size: 0.92rem; }
+.row-meta { display: flex; align-items: center; gap: 0.9rem; }
+
+/* дальше */
+.later-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3rem; }
+.later-grid .panel b { display: block; font-size: 1.15rem; letter-spacing: -0.01em; }
+.later-grid .panel p { font-size: 0.92rem; margin-top: 0.6rem; }
+
+@media (max-width: 900px) {
+  .head-grid, .path-grid { grid-template-columns: 1fr; }
+  .path-side { position: static; }
+  .map { grid-template-columns: 1fr; gap: 1rem; }
+  .map { gap: 0; }
+  .map .wire { width: 1px; height: 1.6rem; margin-left: 1.4rem; background: var(--line-strong); }
+  .map .wire::after { display: none; }
+  .later-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .later-grid { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 2.4rem 1fr; }
+  .row-meta { grid-column: 2; }
+}

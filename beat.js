@@ -26,7 +26,7 @@
         b.addEventListener('click', function () {
           pattern[inst][i] = !pattern[inst][i];
           paint();
-          if (pattern[inst][i] && !playing) { ensureAudio(); hit(inst, ctx.currentTime); }
+          if (pattern[inst][i] && !playing) { ensureAudio(); if (ctx) hit(inst, ctx.currentTime); }
         });
       })(inst, i);
       box.appendChild(b);
@@ -52,6 +52,7 @@
   function ensureAudio() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;  // очень старый браузер: клетки работают, звука нет
     ctx = new AC();
     master = ctx.createDynamicsCompressor();
     master.connect(ctx.destination);
@@ -121,6 +122,7 @@
   }
   function start() {
     ensureAudio();
+    if (!ctx) return;
     playing = true; current = 0; queue = []; nextTime = ctx.currentTime + 0.06;
     timer = setInterval(schedule, 25); schedule();
     raf = requestAnimationFrame(draw);

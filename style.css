@@ -236,6 +236,27 @@ header.top {
 /* мягкое появление при прокрутке: включается, только если работает JS */
 .js .rise { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
 .js .rise.in { opacity: 1; transform: none; }
+/* app.js не загрузился (нет отметки .ready): через 4 секунды показываем блоки без него */
+.js:not(.ready) .rise { animation: rise-late 0.8s 4s both; }
+@keyframes rise-late { from { opacity: 0; } to { opacity: 1; transform: none; } }
+/* подсказка «не загрузилось»: лежит в разметке, скрипты заменяют её содержимым */
+.late { color: var(--muted); }
+.js .late { animation: late 0.4s 4s both; }
+@keyframes late { from { visibility: hidden; opacity: 0; } to { visibility: visible; opacity: 1; } }
+/* задержки появления по очереди */
+.d-1 { --d: .1s; } .d-12 { --d: .12s; } .d-2 { --d: .2s; }
+
+/* страницу показывает чужой сайт (core.js): остаётся только ссылка на настоящий адрес */
+.framed body > *:not(.framed-link) { display: none !important; }
+.framed-link { position: fixed; inset: 0; margin: auto; width: max-content; height: max-content; }
+
+/* отступы одиночных элементов. Стили прямо в тегах (style="...") запрещены CSP, поэтому классы */
+.mt-05 { margin-top: 0.5rem !important; font-size: 0.95rem !important; }
+.mt-06 { margin-top: 0.6rem !important; }
+.mt-10 { margin-top: 1rem !important; }
+.mt-12 { margin-top: 1.2rem !important; }
+.mt-14 { margin-top: 1.4rem !important; }
+.mt-20 { margin-top: 2rem !important; }
 
 /* бегущая строка */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: 1.1rem; background: var(--surface); }

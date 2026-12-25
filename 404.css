@@ -1,0 +1,6 @@
+/* exhale — стили страницы 404.html */
+.lost { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 2rem 1rem; }
+.lost .code { font-size: clamp(5.5rem, 3rem + 14vw, 14rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.9; }
+.lost h1 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.6rem); margin-top: 1.2rem; }
+.lost p { margin: 1rem auto 2.2rem; }
+.lost .actions { display: flex; gap: 1rem 1.6rem; justify-content: center; align-items: center; flex-wrap: wrap; }

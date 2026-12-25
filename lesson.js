@@ -1,6 +1,8 @@
 /* собирает страницу урока по ?id= из lessons.js */
 (function () {
   var D = window.EXHALE;
+  if (!D) return;  // список уроков не загрузился: остаётся подсказка .late из разметки
+  var el = window.exhaleEl;
   var id = new URLSearchParams(location.search).get('id');
   var all = D.lessons;
   var i = all.findIndex(function (l) { return l.id === id; });
@@ -30,34 +32,58 @@
   $('can').textContent = 'После урока: ' + L.can.charAt(0).toLowerCase() + L.can.slice(1) + '.';
   $('crumb-path').textContent = P.name;
   $('crumb-path').href = 'route.html#' + P.id;
-  $('meta').innerHTML = '<span>урок ' + L.num + '</span><span>' + P.name + '</span><span>10–15 минут</span>' + (L.guest ? '<span>с гостем-музыкантом</span>' : '');
+  ['урок ' + L.num, P.name, '10–15 минут', L.guest && 'с гостем-музыкантом'].forEach(function (s) {
+    if (s) $('meta').append(el('span', null, s));
+  });
+  var arrow = function () { return el('span', { 'class': 'arrow', 'aria-hidden': 'true' }, '→'); };
 
-  $('player').innerHTML = embed
-    ? '<iframe src="' + embed + '" title="Видео урока ' + L.num + '" allow="clipboard-write; autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>'
+  // sandbox: плеер работает, но не может увести нашу страницу на другой адрес
+  $('player').append(embed
+    ? el('iframe', {
+        sandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation',
+        allow: 'clipboard-write; autoplay; encrypted-media; fullscreen; picture-in-picture', allowfullscreen: '',
+        referrerpolicy: 'strict-origin-when-cross-origin', loading: 'lazy', title: 'Видео урока ' + L.num, src: embed
+      })
     : file
-    ? '<video src="' + file + '" controls preload="metadata" playsinline aria-label="Видео урока ' + L.num + '"></video>'
-    : '<div class="soon"><div class="rings" aria-hidden="true"><i></i><i></i></div><div class="n silver" aria-hidden="true">' + L.num + '</div>' +
-      '<b>Видео выйдет в январе 2027</b><p>Уроки записываются по порядку. ' + (C ? 'Конспект и задание уже здесь.' : 'Пока можно пройти уроки, которые уже готовы.') + '</p></div>';
+    ? el('video', { controls: '', preload: 'metadata', playsinline: '', 'aria-label': 'Видео урока ' + L.num, src: file })
+    : el('div', { 'class': 'soon' }, [
+        el('div', { 'class': 'rings', 'aria-hidden': 'true' }, [el('i'), el('i')]),
+        el('div', { 'class': 'n silver', 'aria-hidden': 'true' }, L.num),
+        el('b', null, 'Видео выйдет в январе 2027'),
+        el('p', null, 'Уроки записываются по порядку. ' + (C ? 'Конспект и задание уже здесь.' : 'Пока можно пройти уроки, которые уже готовы.'))
+      ]));
 
-  var html = '';
+  var blocks = [];
   if (C) {
-    html += '<div class="block"><div class="eyebrow">что получим в конце</div><p class="goal" style="margin-top:1rem">' + C.goal + '</p></div>';
-    html += '<div class="block"><h2>Конспект</h2><dl class="terms">' +
-      C.notes.map(function (n) { return '<div><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>'; }).join('') + '</dl>' +
-      '<ol class="chain" aria-label="Как из звуков получается трек">' + C.chain.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ol></div>';
-    html += '<div class="block"><h2>Частые ошибки</h2><ul class="mistakes">' +
-      C.mistakes.map(function (m, k) { return '<li><span>0' + (k + 1) + '</span>' + m + '</li>'; }).join('') + '</ul></div>';
-    html += '<div class="block task panel edge"><div class="tag">выдох</div><h2 style="margin-top:0.6rem">Задание</h2><p>' + C.task + '</p>' +
-      '<div class="actions">' + (next
-        ? '<a class="btn" id="finish" href="' + href(next) + '">Готово, дальше: ' + next.num + ' <span class="arrow" aria-hidden="true">→</span></a>'
-        : '<a class="btn" id="finish" href="route.html">Готово, к маршруту <span class="arrow" aria-hidden="true">→</span></a>') +
-      '</div></div>';
+    blocks.push(el('div', { 'class': 'block' }, [el('div', { 'class': 'eyebrow' }, 'что получим в конце'), el('p', { 'class': 'goal mt-10' }, C.goal)]));
+    blocks.push(el('div', { 'class': 'block' }, [
+      el('h2', null, 'Конспект'),
+      el('dl', { 'class': 'terms' }, C.notes.map(function (n) { return el('div', null, [el('dt', null, n[0]), el('dd', null, n[1])]); })),
+      el('ol', { 'class': 'chain', 'aria-label': 'Как из звуков получается трек' }, C.chain.map(function (c) { return el('li', null, c); }))
+    ]));
+    blocks.push(el('div', { 'class': 'block' }, [
+      el('h2', null, 'Частые ошибки'),
+      el('ul', { 'class': 'mistakes' }, C.mistakes.map(function (m, k) { return el('li', null, [el('span', null, '0' + (k + 1)), m]); }))
+    ]));
+    blocks.push(el('div', { 'class': 'block task panel edge' }, [
+      el('div', { 'class': 'tag' }, 'выдох'),
+      el('h2', { 'class': 'mt-06' }, 'Задание'),
+      el('p', null, C.task),
+      el('div', { 'class': 'actions' }, el('a', { 'class': 'btn', id: 'finish', href: next ? href(next) : 'route.html' },
+        [next ? 'Готово, дальше: ' + next.num + ' ' : 'Готово, к маршруту ', arrow()]))
+    ]));
   } else {
-    html += '<div class="block pending"><div class="eyebrow">урок готовится</div><h2 style="margin-top:1rem">Что будет в уроке</h2>' +
-      '<p class="goal">' + L.can + '.</p><p>Видео, конспект и задание появятся вместе с выходом урока. Все уроки строятся одинаково: сначала готовый результат, потом шаги, частые ошибки и задание.</p></div>' +
-      '<div class="block"><a class="btn" href="' + href(all.find(function (l) { return D.content[l.id]; })) + '">Открыть готовый урок 0.1 <span class="arrow" aria-hidden="true">→</span></a></div>';
+    blocks.push(el('div', { 'class': 'block pending' }, [
+      el('div', { 'class': 'eyebrow' }, 'урок готовится'),
+      el('h2', { 'class': 'mt-10' }, 'Что будет в уроке'),
+      el('p', { 'class': 'goal' }, L.can + '.'),
+      el('p', null, 'Видео, конспект и задание появятся вместе с выходом урока. Все уроки строятся одинаково: сначала готовый результат, потом шаги, частые ошибки и задание.')
+    ]));
+    blocks.push(el('div', { 'class': 'block' },
+      el('a', { 'class': 'btn', href: href(all.find(function (l) { return D.content[l.id]; })) }, ['Открыть готовый урок 0.1 ', arrow()])));
   }
-  $('content').innerHTML = html;
+  $('content').textContent = '';
+  blocks.forEach(function (b) { $('content').append(b); });
 
   // боковая колонка: прогресс пути, отметка, список уроков пути
   $('side-progress').setAttribute('data-progress', P.id);
@@ -66,9 +92,11 @@
   $('side-title').textContent = P.name;
   $('side-list').setAttribute('data-path-list', P.id);
 
-  $('pager').innerHTML =
-    (prev ? '<a class="card panel" href="' + href(prev) + '"><small>← предыдущий</small><b>' + prev.num + '. ' + prev.title + '</b></a>' : '<span class="empty"></span>') +
-    (next ? '<a class="card panel next" href="' + href(next) + '"><small>следующий →</small><b>' + next.num + '. ' + next.title + '</b></a>' : '<a class="card panel next" href="route.html"><small>конец маршрута →</small><b>Вернуться к маршруту</b></a>');
+  $('pager').append(
+    prev ? el('a', { 'class': 'card panel', href: href(prev) }, [el('small', null, '← предыдущий'), el('b', null, prev.num + '. ' + prev.title)]) : el('span', { 'class': 'empty' }),
+    next ? el('a', { 'class': 'card panel next', href: href(next) }, [el('small', null, 'следующий →'), el('b', null, next.num + '. ' + next.title)])
+         : el('a', { 'class': 'card panel next', href: 'route.html' }, [el('small', null, 'конец маршрута →'), el('b', null, 'Вернуться к маршруту')])
+  );
 
   document.addEventListener('click', function (e) {
     if (e.target.closest('#finish') && window.exhaleMark) window.exhaleMark(L.id);
