@@ -70,5 +70,9 @@
   .pager { grid-template-columns: 1fr; }
   .pager .next { text-align: left; }
   .pager .empty { display: none; }
-  .soon .n { top: 38%; }
+  /* заглушка видео: кружок и номер в верхнем ряду, текст под ними, высота по тексту */
+  .player.is-soon { aspect-ratio: auto; }
+  .soon { position: relative; padding-top: 7.4rem; }
+  .soon .n { top: 1.2rem; right: 1.4rem; transform: none; font-size: 5rem; }
+  .soon .rings { top: 2rem; }
 }

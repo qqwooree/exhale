@@ -37,6 +37,7 @@
   });
   var arrow = function () { return el('span', { 'class': 'arrow', 'aria-hidden': 'true' }, '→'); };
 
+  if (!embed && !file) $('player').classList.add('is-soon');
   // sandbox: плеер работает, но не может увести нашу страницу на другой адрес
   $('player').append(embed
     ? el('iframe', {
